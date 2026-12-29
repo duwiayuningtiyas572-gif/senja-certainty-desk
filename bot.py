@@ -26,8 +26,13 @@ def call(path, payload=None, base=API, auth=True):
         headers={"Content-Type": "application/json", "User-Agent": "senja-certainty",
                  **({"Authorization": f"Bearer {KEY}"} if auth else {})},
         method="POST" if payload is not None else "GET")
-    with urllib.request.urlopen(req, timeout=30) as r:
-        return json.load(r)
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                return json.load(r)
+        except Exception:
+            if attempt == 3: raise
+            time.sleep(3 * (attempt + 1))
 
 def symbol(slug, side, token):
     suffix = f"_{side}.POLYMARKET"

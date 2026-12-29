@@ -70,7 +70,7 @@ def order(side, sym, notional=None, qty=None):
     seq += 1
     body = {"client_order_id": f"mf1.{COMMIT8}.{seq}", "symbol": sym,
             "asset_class": "prediction", "side": side, "type": "market",
-            "time_in_force": "ioc"}
+            "time_in_force": "gtc"}
     if notional: body["notional"] = f"{notional:.2f}"
     if qty: body["qty"] = qty
     try:
